@@ -54,7 +54,16 @@
 
   <link rel="manifest" href="manifest.json">
 
+  <link rel="preload" href="assets/assets/fonts/metropolis/Metropolis-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/metropolis/Metropolis-SemiBold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/metropolis/Metropolis-ExtraBold.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="splash.css">
+  <!-- Files Flutter would otherwise discover one after another while booting. -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" as="fetch" crossorigin>
 
   <!-- Structured data for search engines (business details mirror lib/core/constants.dart) -->
   <script type="application/ld+json">
@@ -97,8 +106,17 @@
   </script>
 </head>
 <body>
-  <div id="app-splash">
-    <div class="spinner"></div>
+  <!-- Instant preview of the first screen while Flutter loads (styles in
+       splash.css, removed by splash.js). Keep in sync with the page's hero. -->
+  <div id="app-splash" class="splash-home" aria-hidden="true">
+    <img class="splash-logo" src="assets/assets/images/taxverse-logo.svg" alt="">
+    <div class="splash-hero">
+      <p class="splash-eyebrow">ESTABLISHED 2021</p>
+      <p class="splash-title">Simplifying Finances,<br>Strengthening <em>Businesses</em></p>
+      <p class="splash-keywords"><span>Audit |</span> <span>Accounts |</span> <span>Income Tax |</span> <span>GST |</span> <span>Consultation |</span> <span>Advisory</span></p>
+      <div class="splash-rest"></div>
+    </div>
+    <div class="splash-progress"></div>
   </div>
 
   <!--

@@ -155,7 +155,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('replays after leaving the viewport by default', (tester) async {
+    testWidgets('replays after leaving the viewport when animateOnce is false', (tester) async {
       final controller = await pumpList(tester, animateOnce: false);
 
       controller.jumpTo(1800);

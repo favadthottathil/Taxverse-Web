@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import '../../core/smooth_scroll_controller.dart';
 import '../../core/constants.dart';
 import '../../core/motion.dart';
 import '../../core/theme.dart';
@@ -16,7 +17,7 @@ class AboutUsPage extends StatefulWidget {
 }
 
 class _AboutUsPageState extends State<AboutUsPage> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = SmoothScrollController();
 
   void _handleNavigate(String section) {
     if (section.startsWith('SERVICES|')) {

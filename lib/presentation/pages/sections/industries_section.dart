@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -103,7 +102,7 @@ class _IndustriesSectionState extends State<IndustriesSection> {
                                           : 28,
                                     ),
                               ),
-                            ).riseFade(isVisible: isVisible, delay: 200.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                             const SizedBox(height: 16),
                             // Description
                             Text(
@@ -114,7 +113,7 @@ class _IndustriesSectionState extends State<IndustriesSection> {
                                     height: 1.6,
                                     color: AppTheme.textSecondary,
                                   ),
-                            ).riseFade(isVisible: isVisible, delay: 400.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
                           ],
                         );
                       },
@@ -172,7 +171,7 @@ class _IndustriesSectionState extends State<IndustriesSection> {
     final label = industry['label'] as String;
     final color = industry['color'] as Color;
     final bgColor = industry['bgColor'] as Color;
-    final delay = (index * 80).ms;
+    final delay = AppMotion.stagger(index);
 
     return ScrollVisibilityDetector(
       detectorKey: Key('industry-item-$index'),

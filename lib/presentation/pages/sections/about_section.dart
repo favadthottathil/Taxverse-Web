@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import 'package:provider/provider.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -244,7 +243,7 @@ class _AboutSectionState extends State<AboutSection> {
                       fontSize: sizingInformation.isDesktop ? 36 : 28,
                     ),
                   ),
-                ).riseFade(isVisible: isVisible, delay: 200.ms),
+                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                 const SizedBox(height: 16),
                 // Description
                 Text(
@@ -253,7 +252,7 @@ class _AboutSectionState extends State<AboutSection> {
                     height: 1.6,
                     color: AppTheme.textSecondary,
                   ),
-                ).riseFade(isVisible: isVisible, delay: 400.ms),
+                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
               ],
             );
           },
@@ -302,7 +301,7 @@ class _AboutSectionState extends State<AboutSection> {
   }
 
   Widget _buildFeatureCard(BuildContext context, _Feature feature, int index) {
-    final delay = (index % 2 * 150).ms;
+    final delay = AppMotion.stagger(index % 2);
     return ScrollVisibilityDetector(
       detectorKey: Key('about-feature-card-$index'),
       // Once revealed, stay revealed — a short list like this one shouldn't

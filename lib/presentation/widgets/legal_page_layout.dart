@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import '../../core/smooth_scroll_controller.dart';
 import '../../core/constants.dart';
 import '../../core/theme.dart';
 import '../pages/sections/footer_section.dart';
@@ -25,7 +26,7 @@ class LegalPageLayout extends StatefulWidget {
 }
 
 class _LegalPageLayoutState extends State<LegalPageLayout> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = SmoothScrollController();
 
   void _handleNavigate(String section) {
     if (section.startsWith('SERVICES|')) {

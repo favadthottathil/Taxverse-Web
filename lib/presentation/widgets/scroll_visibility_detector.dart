@@ -14,7 +14,11 @@ import '../../core/motion.dart';
 class ScrollVisibilityDetector extends StatefulWidget {
   final Key detectorKey;
   final Widget? child;
+
+  /// Stay revealed once shown. When false, the entrance replays every time the
+  /// element leaves the viewport and comes back.
   final bool animateOnce;
+
   final Duration duration;
   final Duration delay;
   final Widget Function(BuildContext context, bool isVisible, Widget child)?
@@ -30,7 +34,7 @@ class ScrollVisibilityDetector extends StatefulWidget {
   const ScrollVisibilityDetector({
     required this.detectorKey,
     this.child,
-    this.animateOnce = false,
+    this.animateOnce = true,
     this.duration = AppMotion.duration,
     this.delay = Duration.zero,
     this.builder,

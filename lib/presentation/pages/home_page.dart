@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import '../../core/smooth_scroll_controller.dart';
 import '../widgets/header_nav.dart';
 import 'sections/hero_section.dart';
 import 'sections/services_section.dart';
@@ -19,7 +20,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   static const double _scrolledThreshold = 20;
 
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = SmoothScrollController();
   final GlobalKey _heroKey = GlobalKey();
   final GlobalKey _aboutKey = GlobalKey();
   final GlobalKey _servicesKey = GlobalKey();
@@ -96,16 +97,21 @@ class _HomePageState extends State<HomePage> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  HeroSection(
-                    key: _heroKey,
-                    onServicesClick: _scrollToServices,
-                  ),
-                  ServicesSection(key: _servicesKey),
-                  AboutSection(key: _aboutKey),
-                  const ApproachSection(),
-                  const IndustriesSection(),
-                  TestimonialsSection(key: _testimonialsKey),
-                  FooterSection(key: _footerKey, onNavigate: _handleNavigate),
+                  // One repaint boundary per section: scrolling then only moves
+                  // their layers instead of repainting the whole page.
+                  for (final section in [
+                    HeroSection(
+                      key: _heroKey,
+                      onServicesClick: _scrollToServices,
+                    ),
+                    ServicesSection(key: _servicesKey),
+                    AboutSection(key: _aboutKey),
+                    const ApproachSection(),
+                    const IndustriesSection(),
+                    TestimonialsSection(key: _testimonialsKey),
+                    FooterSection(key: _footerKey, onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),
@@ -121,7 +127,6 @@ class _HomePageState extends State<HomePage> {
                 onNavigate: _handleNavigate,
                 activeRoute: 'HOME',
                 isScrolled: isScrolled,
-                blurBackdrop: true,
               ),
             ),
           ),

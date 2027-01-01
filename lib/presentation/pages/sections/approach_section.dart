@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -110,7 +109,7 @@ class _ApproachSectionState extends State<ApproachSection> {
                             _precacheOnReveal(isVisible);
                             return child.riseFade(
                               isVisible: isVisible,
-                              delay: 200.ms,
+                              delay: AppMotion.stagger(1),
                             );
                           },
                           child: _buildImage(context, sizingInformation),
@@ -131,7 +130,7 @@ class _ApproachSectionState extends State<ApproachSection> {
                         _precacheOnReveal(isVisible);
                         return child.riseFade(
                           isVisible: isVisible,
-                          delay: 200.ms,
+                          delay: AppMotion.stagger(1),
                         );
                       },
                       child: _buildImage(context, sizingInformation),
@@ -182,7 +181,7 @@ class _ApproachSectionState extends State<ApproachSection> {
                       fontSize: sizingInformation.isDesktop ? 36 : 28,
                     ),
                   ),
-                ).riseFade(isVisible: isVisible, delay: 200.ms),
+                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                 const SizedBox(height: 16),
                 // Description
                 Text(
@@ -191,7 +190,7 @@ class _ApproachSectionState extends State<ApproachSection> {
                     height: 1.6,
                     color: AppTheme.textSecondary,
                   ),
-                ).riseFade(isVisible: isVisible, delay: 400.ms),
+                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
               ],
             );
           },
