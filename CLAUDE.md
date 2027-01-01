@@ -34,7 +34,7 @@ The codebase follows a layered (clean architecture-inspired) structure under `li
 - `lib/core/`
   - `motion.dart` — `AppMotion` animation tokens, `riseFade()` widget extension, and `buildTransitionPage` (see Animations)
   - `scroll_behavior.dart` — `AppScrollBehavior` applied app-wide in `MaterialApp`
-  - `smooth_scroll_controller.dart` — `SmoothScrollController`: glides on mouse-wheel scrolling (trackpad/touch unchanged). Use it for every full-page scroll view
+  - `smooth_scroll_controller.dart` — `SmoothScrollController`: glides on mouse-wheel notches (trackpad/touch stay 1:1; the engine often reports trackpads as a mouse, so it checks the deltas). Use it for every full-page scroll view
   - `theme.dart` — `AppTheme` defining colors, text theme, button themes (Material 3, font family "Metropolis")
   - `constants.dart` — `AppConstants` (app name, contact info, layout breakpoints)
 
