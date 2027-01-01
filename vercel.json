@@ -1,14 +1,14 @@
 {
   "buildCommand": "git clone --depth 1 -b 3.47.2 https://github.com/flutter/flutter.git _flutter && _flutter/bin/flutter pub get && _flutter/bin/flutter build web --release --no-web-resources-cdn",
   "outputDirectory": "build/web",
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/canvaskit/:revision([0-9a-f]{40})/:path*", "destination": "/canvaskit/:path*" },
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/terms", "destination": "/terms/index.html" }
   ],
   "headers": [
     {

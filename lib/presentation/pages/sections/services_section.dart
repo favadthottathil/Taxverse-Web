@@ -77,7 +77,7 @@ class ServicesSection extends StatelessWidget {
                             SizedBox(
                               width: isDesktop ? 700 : double.infinity,
                               child: Text(
-                                'From tax compliance and accounting to financial advisory, we provide reliable solutions to keep your business compliant, organized, and ready for growth.',
+                                'From tax compliance and accounting to financial advisory, we help businesses in Manjeri, Malappuram, and across Kerala stay compliant, organized, and ready for growth.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontFamily: 'Metropolis',

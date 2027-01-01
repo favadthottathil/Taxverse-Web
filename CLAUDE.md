@@ -42,6 +42,12 @@ The codebase follows a layered (clean architecture-inspired) structure under `li
 
 Routes are declared in `main.dart` with `go_router` (`MaterialApp.router`; `/`, `/about`, `/services`, `/contact`, `/privacy`, `/terms`; unknown paths redirect to `/`; `/careers` is commented out). Navigate with `context.go(...)` (`context.push` only where the previous page must be kept, e.g. the consent checkbox link). Each page change adds a browser history entry (go_router default), so the browser back button returns to the previous page and is disabled on a freshly opened home page. Do not call `SystemNavigator.selectSingleEntryHistory()` — it adds an "origin" entry that enables the back arrow on load. Every route is built with `buildTransitionPage` (in `core/motion.dart`), a `CustomTransitionPage` giving the shared fade + rise transition — use it for any new route. `HomePage` is a single scrolling page that uses `GlobalKey`s per section + `ScrollController.ensureVisible` for in-page navigation (smooth-scroll to section) rather than route changes.
 
+### SEO
+
+- Crawlers read the static `web/**/index.html` files, not the Flutter canvas: each holds its page's title, meta tags, JSON-LD and a plain-HTML copy of the text (`#seo-content`). Change page text in Dart, `#app-splash` and `#seo-content` together; the crawler copy must always match what visitors see.
+- A new route needs all of: the `GoRoute`, `web/<route>/index.html`, a rewrite in `vercel.json` and a `web/sitemap.xml` entry. Without the rewrite it returns a 404: there is deliberately no catch-all, so unknown URLs get `web/404.html` with a real 404 status. `test/seo_test.dart` checks this.
+- Update a page's sitemap `lastmod` only when its content really changes.
+
 ### Responsive Design
 
 This is a responsive **web** site (browser viewport widths), not a mobile app — there are no native mobile/tablet device targets. Uses `responsive_builder` with custom breakpoints set in `main.dart` (`desktop: 1024, tablet: 768, watch: 200`). Sections/pages should branch layout on these breakpoints to adapt between wide desktop browser layouts and narrow browser/mobile-web layouts. When testing responsiveness, resize the Chrome window/viewport rather than targeting a device.

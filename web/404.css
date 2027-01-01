@@ -1,0 +1,58 @@
+/* Styles for 404.html, matching the page banners in splash.css. External
+   because the Content-Security-Policy forbids inline styles. */
+@font-face {
+  font-family: 'Metropolis';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/assets/fonts/metropolis/Metropolis-Regular.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Metropolis';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/assets/assets/fonts/metropolis/Metropolis-ExtraBold.otf') format('opentype');
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: #034A3C;
+  color: #fff;
+  font-family: 'Metropolis', system-ui, sans-serif;
+  line-height: 1.6;
+}
+header {
+  padding: 16px 20px;
+  background: #fff;
+}
+header img {
+  display: block;
+}
+main {
+  padding: 64px 24px;
+  text-align: center;
+}
+h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 32px 0;
+}
+nav a {
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: #EDEECE;
+  color: #034A3C;
+  text-decoration: none;
+}
+p a {
+  color: #EDEECE;
+}

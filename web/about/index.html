@@ -58,6 +58,54 @@
   <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
   <link rel="preload" href="assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" as="fetch" crossorigin>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://taxverseconsulting.com/about#webpage",
+        "url": "https://taxverseconsulting.com/about",
+        "name": "About Us | Taxverse Business Consultancy, Manjeri, Kerala",
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://taxverseconsulting.com/#website",
+          "url": "https://taxverseconsulting.com/",
+          "name": "Taxverse"
+        },
+        "about": {
+          "@id": "https://taxverseconsulting.com/#business"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://taxverseconsulting.com/#business",
+        "name": "Taxverse Business Consultancy",
+        "url": "https://taxverseconsulting.com/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://taxverseconsulting.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Us",
+            "item": "https://taxverseconsulting.com/about"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Instant preview of the first screen while Flutter loads (styles in
@@ -67,7 +115,7 @@
     <div class="splash-progress"></div>
     <div class="splash-banner">
       <p class="splash-eyebrow">ABOUT US</p>
-      <p class="splash-title">Our Story of Excellence</p>
+      <p class="splash-title">Tax &amp; Business Consultants in Manjeri, Kerala</p>
       <p class="splash-lead">Building Trust Through Expertise, Integrity, and Exceptional Financial Services for Over 5 Years.</p>
     </div>
   </div>
@@ -87,7 +135,7 @@
     <main>
       <section>
         <p>About Us</p>
-        <h1>Our Story of Excellence</h1>
+        <h1>Tax &amp; Business Consultants in Manjeri, Kerala</h1>
         <p>Building Trust Through Expertise, Integrity, and Exceptional Financial Services for Over 5 Years.</p>
       </section>
       <section>

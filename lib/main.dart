@@ -53,7 +53,7 @@ final GoRouter _router = GoRouter(
         state,
         const HomePage(),
         title:
-            'Taxverse | Audit, Tax, GST & Accounting Services in Manjeri, Kerala',
+            'Audit, Tax, GST & Accounting Services in Manjeri | Taxverse',
       ),
     ),
     GoRoute(
@@ -69,7 +69,7 @@ final GoRouter _router = GoRouter(
       pageBuilder: (context, state) => buildTransitionPage(
         state,
         const ServicesPage(),
-        title: 'Audit, Income Tax, GST, Registration & CFO Services | Taxverse',
+        title: 'Income Tax, GST, Audit & Registration Services | Taxverse',
       ),
     ),
     // GoRoute(

@@ -727,7 +727,7 @@ class _ServicesHeroBanner extends StatelessWidget {
                           header: true,
                           headingLevel: 1,
                           child: Text(
-                            'What We Offer',
+                            'Income Tax, GST, Audit & Registration Services',
                             textAlign: isDesktop
                                 ? TextAlign.left
                                 : TextAlign.center,
@@ -748,7 +748,7 @@ class _ServicesHeroBanner extends StatelessWidget {
                           width: isDesktop ? 600 : double.infinity,
                           child:
                               Text(
-                                'Comprehensive financial, legal, and business services tailored to your needs.',
+                                'Comprehensive financial, legal, and business services for individuals and companies in Manjeri, Malappuram, and across Kerala.',
                                 textAlign: isDesktop
                                     ? TextAlign.left
                                     : TextAlign.center,

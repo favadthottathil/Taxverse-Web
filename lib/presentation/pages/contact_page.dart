@@ -672,7 +672,7 @@ class _ContactHeroBanner extends StatelessWidget {
                           header: true,
                           headingLevel: 1,
                           child: Text(
-                            'Get In Touch',
+                            'Contact Taxverse in Manjeri',
                             textAlign: isDesktop
                                 ? TextAlign.left
                                 : TextAlign.center,

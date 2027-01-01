@@ -132,7 +132,7 @@ class _AboutHeroBanner extends StatelessWidget {
                           header: true,
                           headingLevel: 1,
                           child: Text(
-                            'Our Story of Excellence',
+                            'Tax & Business Consultants in Manjeri, Kerala',
                             textAlign: isDesktop
                                 ? TextAlign.left
                                 : TextAlign.center,
