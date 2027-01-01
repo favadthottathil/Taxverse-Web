@@ -31,7 +31,7 @@ class AppScrollBehavior extends MaterialScrollBehavior {
     // (that happens when the pointer signal is resolved, after dispatch).
     return Listener(
       onPointerSignal: (event) {
-        if (event is PointerScrollEvent) controller.lastSignalKind = event.kind;
+        if (event is PointerScrollEvent) controller.recordSignal(event);
       },
       child: result,
     );
