@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -26,7 +25,11 @@ class _TestimonialsSectionState extends State<TestimonialsSection>
   Timer? _autoScrollTimer;
   int _totalPages = 1;
   bool _isAnimating = false;
+  /// On screen right now; drives the auto-advance timer.
   bool _isVisible = false;
+
+  /// Has been on screen at least once, so the entrance plays only once.
+  bool _revealed = false;
   bool _isHovered = false;
 
   // Use AnimationController for smooth, reliable cross-fade transitions
@@ -154,7 +157,7 @@ class _TestimonialsSectionState extends State<TestimonialsSection>
         if (!mounted) return;
         if (info.visibleFraction > 0.05) {
           if (!_isVisible) {
-            setState(() => _isVisible = true);
+            setState(() => _isVisible = _revealed = true);
             _syncAutoScroll();
           }
         } else if (info.visibleFraction == 0) {
@@ -184,7 +187,7 @@ class _TestimonialsSectionState extends State<TestimonialsSection>
                       fontWeight: FontWeight.w600,
                       letterSpacing: 2.0,
                     ),
-                  ).riseFade(isVisible: _isVisible),
+                  ).riseFade(isVisible: _revealed),
                   const SizedBox(height: 12),
                   // Heading
                   Semantics(
@@ -199,7 +202,7 @@ class _TestimonialsSectionState extends State<TestimonialsSection>
                         height: 1.2,
                       ),
                     ),
-                  ).riseFade(isVisible: _isVisible, delay: 100.ms),
+                  ).riseFade(isVisible: _revealed, delay: AppMotion.stagger(1)),
                   const SizedBox(height: 56),
                   // Carousel with arrows
                   ResponsiveBuilder(
@@ -225,7 +228,7 @@ class _TestimonialsSectionState extends State<TestimonialsSection>
                         ],
                       );
                     },
-                  ).riseFade(isVisible: _isVisible, delay: 200.ms),
+                  ).riseFade(isVisible: _revealed, delay: AppMotion.stagger(2)),
                 ],
               ),
             ),

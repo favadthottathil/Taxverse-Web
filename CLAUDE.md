@@ -34,6 +34,7 @@ The codebase follows a layered (clean architecture-inspired) structure under `li
 - `lib/core/`
   - `motion.dart` — `AppMotion` animation tokens, `riseFade()` widget extension, and `buildTransitionPage` (see Animations)
   - `scroll_behavior.dart` — `AppScrollBehavior` applied app-wide in `MaterialApp`
+  - `smooth_scroll_controller.dart` — `SmoothScrollController`: glides on mouse-wheel scrolling (trackpad/touch unchanged). Use it for every full-page scroll view
   - `theme.dart` — `AppTheme` defining colors, text theme, button themes (Material 3, font family "Metropolis")
   - `constants.dart` — `AppConstants` (app name, contact info, layout breakpoints)
 
@@ -49,7 +50,13 @@ This is a responsive **web** site (browser viewport widths), not a mobile app �
 
 - Custom font family "Metropolis" is registered in `pubspec.yaml` with multiple weights (300–900), loaded from `assets/fonts/metropolis/`.
 - Images live in `assets/images/` and are declared in `pubspec.yaml`.
-- `flutter_svg` is used for SVG assets (e.g. logo).
+- `flutter_svg` is used for SVG assets (e.g. logo). Icons outside Material Icons are single SVGs in `assets/icons/` (Font Awesome Free); don't add an icon-font package, it ships whole font files.
+
+### Loading
+
+- Each `web/**/index.html` has an `#app-splash` preview of that page's first screen (styles in `web/splash.css`, handover in `web/splash.js`). Keep it in sync when a page hero or the header changes.
+- `vercel.json` caches `assets/` images and fonts for a day, and the engine permanently under a URL containing its revision (set in `web/flutter_bootstrap.js`). When replacing an image, give it a new file name so returning visitors see it immediately.
+- Avoid `BackdropFilter` over scrolling content, and keep the per-section `RepaintBoundary`s in the scrolling pages.
 
 ### Animations
 

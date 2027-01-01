@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,17 +14,11 @@ class HeaderNav extends StatefulWidget {
   final String activeRoute;
   final bool isScrolled;
 
-  /// Blur the content scrolling behind the header. Only worthwhile when the
-  /// header overlays the scroll view (Home); pages that lay it out above the
-  /// scroll view have nothing behind it to blur.
-  final bool blurBackdrop;
-
   const HeaderNav({
     super.key,
     required this.onNavigate,
     this.activeRoute = 'HOME',
     this.isScrolled = true,
-    this.blurBackdrop = false,
   });
 
   @override
@@ -33,11 +26,6 @@ class HeaderNav extends StatefulWidget {
 }
 
 class _HeaderNavState extends State<HeaderNav> {
-  static final ImageFilter _blurFilter = ImageFilter.blur(
-    sigmaX: 10,
-    sigmaY: 10,
-  );
-
   String? _hoveredItem;
   OverlayEntry? _megaMenuOverlay;
   bool _isHoveringMenu = false;
@@ -237,12 +225,10 @@ class _HeaderNavState extends State<HeaderNav> {
   Widget build(BuildContext context) {
     final bool isTransparent = !widget.isScrolled;
 
+    // Near-opaque instead of a backdrop blur: blurring has to re-filter the
+    // moving content on every scroll frame.
     return ClipRect(
-      child: BackdropFilter(
-        // Only blur when content actually scrolls beneath the header. `enabled`
-        // false skips the backdrop layer entirely instead of blurring at 0.
-        enabled: widget.blurBackdrop && !isTransparent,
-        filter: _blurFilter,
+      child: RepaintBoundary(
         child: ResponsiveBuilder(
           builder: (context, sizingInformation) {
             return AnimatedContainer(
@@ -255,7 +241,7 @@ class _HeaderNavState extends State<HeaderNav> {
               decoration: BoxDecoration(
                 color: isTransparent
                     ? Colors.transparent
-                    : Colors.white.withValues(alpha: 0.85),
+                    : Colors.white.withValues(alpha: 0.97),
                 boxShadow: isTransparent
                     ? []
                     : [

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/smooth_scroll_controller.dart';
 import '../../core/constants.dart';
 import '../../core/motion.dart';
 import '../../core/theme.dart';
@@ -23,7 +24,7 @@ class ContactPage extends StatefulWidget {
 }
 
 class _ContactPageState extends State<ContactPage> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = SmoothScrollController();
   final _formKey = GlobalKey<FormState>();
   final _nameField = FormFieldFocus<String>();
   final _emailField = FormFieldFocus<String>();
@@ -88,9 +89,13 @@ class _ContactPageState extends State<ContactPage> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  const _ContactHeroBanner(),
-                  _buildContactContent(),
-                  FooterSection(onNavigate: _handleNavigate),
+                  // Separate layers, so scrolling doesn't repaint every section.
+                  for (final section in [
+                    const _ContactHeroBanner(),
+                    _buildContactContent(),
+                    FooterSection(onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),

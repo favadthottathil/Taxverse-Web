@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -96,7 +95,7 @@ class HeroSection extends StatelessWidget {
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
-                            ).riseFade(isVisible: isVisible, delay: 200.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                             const SizedBox(height: 16),
                             SizedBox(
                               width: sizingInformation.isDesktop
@@ -104,7 +103,7 @@ class HeroSection extends StatelessWidget {
                                   : double.infinity,
                               child: const _HeroSubtitle().riseFade(
                                 isVisible: isVisible,
-                                delay: 400.ms,
+                                delay: AppMotion.stagger(2),
                               ),
                             ),
                             const SizedBox(height: 28),
@@ -168,7 +167,7 @@ class HeroSection extends StatelessWidget {
                                   child: const Text('Book a Consultation'),
                                 ),
                               ],
-                            ).riseFade(isVisible: isVisible, delay: 600.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(3)),
                             const SizedBox(height: 32),
                             ScrollVisibilityDetector(
                               detectorKey: const Key('hero-stats-detector'),
@@ -178,7 +177,7 @@ class HeroSection extends StatelessWidget {
                                   statsVisible,
                                 ).riseFade(
                                   isVisible: statsVisible,
-                                  delay: 200.ms,
+                                  delay: AppMotion.stagger(1),
                                 );
                               },
                             ),
@@ -210,7 +209,7 @@ class HeroSection extends StatelessWidget {
               'Years of Excellence',
               false,
               isVisible,
-              const Duration(milliseconds: 400),
+              const Duration(milliseconds: 160),
               fontSize: 26,
             ),
           ),
@@ -221,7 +220,7 @@ class HeroSection extends StatelessWidget {
               'Clients Served',
               false,
               isVisible,
-              const Duration(milliseconds: 600),
+              const Duration(milliseconds: 240),
               fontSize: 26,
             ),
           ),
@@ -232,7 +231,7 @@ class HeroSection extends StatelessWidget {
               'Registrations',
               false,
               isVisible,
-              const Duration(milliseconds: 800),
+              const Duration(milliseconds: 320),
               fontSize: 26,
             ),
           ),
@@ -251,7 +250,7 @@ class HeroSection extends StatelessWidget {
           'Years of Excellence',
           false,
           isVisible,
-          const Duration(milliseconds: 400),
+          const Duration(milliseconds: 160),
         ),
         _buildStatItem(
           600,
@@ -259,7 +258,7 @@ class HeroSection extends StatelessWidget {
           'Clients Served',
           false,
           isVisible,
-          const Duration(milliseconds: 600),
+          const Duration(milliseconds: 240),
         ),
         _buildStatItem(
           200,
@@ -267,7 +266,7 @@ class HeroSection extends StatelessWidget {
           'Registrations',
           false,
           isVisible,
-          const Duration(milliseconds: 800),
+          const Duration(milliseconds: 320),
         ),
       ],
     );

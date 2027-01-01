@@ -1,11 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-/// Smoother, momentum-based scrolling for the web app.
+import 'smooth_scroll_controller.dart';
+
+/// App-wide scrolling: bouncing physics for touch and drags, plus the hook
+/// that lets [SmoothScrollController] tell a mouse wheel from a trackpad.
 ///
-/// The default web scroll physics ([ClampingScrollPhysics]) apply mouse
-/// wheel deltas instantly with no inertia, which feels stiff. Bouncing
-/// physics add deceleration and a subtle overscroll effect, closer to
-/// native trackpad/touch scrolling.
+/// Physics have no effect on wheel events; pages get smooth wheel scrolling
+/// by using a [SmoothScrollController].
 class AppScrollBehavior extends MaterialScrollBehavior {
   const AppScrollBehavior();
 
@@ -13,6 +15,25 @@ class AppScrollBehavior extends MaterialScrollBehavior {
   ScrollPhysics getScrollPhysics(BuildContext context) {
     return const BouncingScrollPhysics(
       parent: AlwaysScrollableScrollPhysics(),
+    );
+  }
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    final result = super.buildOverscrollIndicator(context, child, details);
+    final controller = details.controller;
+    if (controller is! SmoothScrollController) return result;
+    // Runs while the event is dispatched, before the scrollable acts on it
+    // (that happens when the pointer signal is resolved, after dispatch).
+    return Listener(
+      onPointerSignal: (event) {
+        if (event is PointerScrollEvent) controller.lastSignalKind = event.kind;
+      },
+      child: result,
     );
   }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:responsive_builder/responsive_builder.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -88,7 +87,7 @@ class ServicesSection extends StatelessWidget {
                                   height: 1.6,
                                 ),
                               ),
-                            ).riseFade(isVisible: isVisible, delay: 200.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                           ],
                         );
                       },
@@ -145,7 +144,7 @@ class ServicesSection extends StatelessWidget {
                             ),
                         itemCount: services.length,
                         itemBuilder: (context, index) {
-                          final delay = (200 + (index * 100)).ms;
+                          final delay = AppMotion.stagger(index);
                           return ScrollVisibilityDetector(
                             detectorKey: Key('services-card-tablet-$index'),
                             builder: (context, isVisible, child) {
@@ -164,7 +163,7 @@ class ServicesSection extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: List.generate(services.length, (index) {
-                          final delay = (200 + (index * 100)).ms;
+                          final delay = AppMotion.stagger(index);
                           return Expanded(
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -199,7 +198,7 @@ class ServicesSection extends StatelessWidget {
   }
 
   Widget _buildMobileCard(ServiceEntity service, int index) {
-    final delay = (200 + (index * 100)).ms;
+    final delay = AppMotion.stagger(index);
     return ScrollVisibilityDetector(
       detectorKey: Key('services-card-mobile-$index'),
       builder: (context, isVisible, child) {
@@ -280,10 +279,14 @@ class _ServiceCardState extends State<_ServiceCard> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Center(
-                child: FaIcon(
-                  service.icon,
-                  color: isHovered ? Colors.white : AppTheme.primaryColor,
-                  size: compact ? 18 : 22,
+                child: SvgPicture.asset(
+                  service.iconAsset,
+                  height: compact ? 18 : 22,
+                  excludeFromSemantics: true,
+                  colorFilter: ColorFilter.mode(
+                    isHovered ? Colors.white : AppTheme.primaryColor,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),

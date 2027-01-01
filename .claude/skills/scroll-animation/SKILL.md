@@ -32,9 +32,9 @@ ScrollVisibilityDetector(
       children: [
         Text('LABEL', style: ...).riseFade(isVisible: isVisible),
         Text('Heading', style: ...)
-            .riseFade(isVisible: isVisible, delay: 200.ms),
+            .riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
         Text('Description', style: ...)
-            .riseFade(isVisible: isVisible, delay: 400.ms),
+            .riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
       ],
     );
   },
@@ -48,13 +48,12 @@ unique `detectorKey` and stagger the delay by index:
 ScrollVisibilityDetector(
   detectorKey: Key('item-$index'),
   builder: (context, isVisible, child) {
-    return MyCard(...).riseFade(isVisible: isVisible, delay: (index * 80).ms);
+    return MyCard(...).riseFade(isVisible: isVisible, delay: AppMotion.stagger(index));
   },
 )
 ```
 
-`AppMotion.stagger(index)` (150ms steps) is also available for staggering —
-use whichever stagger increment matches the density of nearby usages.
+`AppMotion.stagger(index)` steps by 80ms.
 
 ## Rules / gotchas
 
@@ -72,10 +71,11 @@ use whichever stagger increment matches the density of nearby usages.
   intentional — area-based triggers fire as soon as a small element's edge
   touches the bottom of the screen, finishing the animation before the user's
   eye gets there. Don't "fix" this by switching to `visibleFraction` thresholds.
-- By default (`animateOnce: false`), the animation **replays** when the user
-  scrolls back up past the element and it leaves the viewport, then scrolls
-  down again. Pass `animateOnce: true` only if a section should animate only
-  the first time.
+- By default (`animateOnce: true`), the animation plays **once** and the
+  element then stays visible, so scrolling back never shows blank content that
+  has to fade in again. Pass `animateOnce: false` only if it must replay.
+- **Keep delays short.** Stagger with `AppMotion.stagger(n)` instead of
+  hardcoded milliseconds; long delays make the page feel slow to scroll.
 - If you need a custom animation shape (not fade+rise), use the `builder`
   parameter and build your own `.animate(target: isVisible ? 1 : 0)` chain —
   but check with the user first since this breaks visual consistency with

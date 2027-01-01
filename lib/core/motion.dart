@@ -12,7 +12,7 @@ class AppMotion {
   const AppMotion._();
 
   /// Snappy, professional entrance animation duration.
-  static const Duration duration = Duration(milliseconds: 700);
+  static const Duration duration = Duration(milliseconds: 500);
 
   /// Full-page route transition. Much shorter than [duration]: the whole page
   /// is composited through a fade layer while it runs, so a long transition
@@ -35,7 +35,7 @@ class AppMotion {
   static const double revealOffset = 0.08;
 
   /// Delay between staggered siblings (cards, steps, features).
-  static Duration stagger(int index) => Duration(milliseconds: 120 * index);
+  static Duration stagger(int index) => Duration(milliseconds: 80 * index);
 
   /// True when entrance motion should be skipped: the user asked the OS/browser
   /// to reduce motion (`prefers-reduced-motion`), or assistive technology is
@@ -83,7 +83,7 @@ CustomTransitionPage<T> buildTransitionPage<T>(
 
 extension EntranceAnimation on Widget {
   /// Plays the shared fade + gentle-rise entrance when [isVisible] flips true
-  /// and reverses it when [isVisible] flips false. Use [delay] to stagger
+  /// (and reverses it if [isVisible] flips back to false). Use [delay] to stagger
   /// siblings (see [AppMotion.stagger]).
   ///
   /// Skipped entirely (content is simply shown) when [AppMotion.reduced].

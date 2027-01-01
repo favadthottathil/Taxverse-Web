@@ -4,6 +4,6 @@ class ServiceModel extends ServiceEntity {
   const ServiceModel({
     required super.title,
     required super.description,
-    required super.icon,
+    required super.iconAsset,
   });
 }

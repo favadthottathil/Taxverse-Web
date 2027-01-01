@@ -36,7 +36,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   responsive_builder: ^0.7.1
   url_launcher: ^6.3.2
-  font_awesome_flutter: ^11.0.0
   flutter_animate: ^4.5.2
   visibility_detector: ^0.4.0+2
   provider: ^6.1.5+1
@@ -71,6 +70,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/icons/
 
   fonts:
     - family: Metropolis

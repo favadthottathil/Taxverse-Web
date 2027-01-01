@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import '../../core/smooth_scroll_controller.dart';
 import '../../core/constants.dart';
 import '../../core/theme.dart';
 import '../pages/sections/footer_section.dart';
@@ -25,7 +26,7 @@ class LegalPageLayout extends StatefulWidget {
 }
 
 class _LegalPageLayoutState extends State<LegalPageLayout> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = SmoothScrollController();
 
   void _handleNavigate(String section) {
     if (section.startsWith('SERVICES|')) {
@@ -67,12 +68,16 @@ class _LegalPageLayoutState extends State<LegalPageLayout> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  _LegalHeroBanner(
-                    title: widget.title,
-                    lastUpdated: widget.lastUpdated,
-                  ),
-                  _LegalBody(children: widget.children),
-                  FooterSection(onNavigate: _handleNavigate),
+                  // Separate layers, so scrolling doesn't repaint every section.
+                  for (final section in [
+                    _LegalHeroBanner(
+                      title: widget.title,
+                      lastUpdated: widget.lastUpdated,
+                    ),
+                    _LegalBody(children: widget.children),
+                    FooterSection(onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),

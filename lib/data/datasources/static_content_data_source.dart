@@ -1,4 +1,3 @@
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../models/service_model.dart';
 import '../models/testimonial_model.dart';
 import '../models/stat_model.dart';
@@ -9,33 +8,33 @@ class StaticContentDataSource {
       ServiceModel(
         title: 'Audit & Assurance',
         description: 'Statutory & internal audits with thorough due diligence',
-        icon: FontAwesomeIcons.shieldHalved,
+        iconAsset: 'assets/icons/shield-halved.svg',
       ),
       ServiceModel(
         title: 'Taxation',
         description: 'Income tax, GST & litigation',
-        icon: FontAwesomeIcons.fileInvoiceDollar,
+        iconAsset: 'assets/icons/file-invoice-dollar.svg',
       ),
       ServiceModel(
         title: 'Accounting & Payroll',
         description:
             'Bookkeeping, payroll, MIS reporting & financial statements',
-        icon: FontAwesomeIcons.calculator,
+        iconAsset: 'assets/icons/calculator.svg',
       ),
       ServiceModel(
         title: 'Registrations',
         description: 'Company incorporation, GST, FSSAI, MSME',
-        icon: FontAwesomeIcons.fileContract,
+        iconAsset: 'assets/icons/file-contract.svg',
       ),
       ServiceModel(
         title: 'Consulting & Advisory',
         description: 'Business setup, project finance, project report',
-        icon: FontAwesomeIcons.buildingColumns,
+        iconAsset: 'assets/icons/building-columns.svg',
       ),
       ServiceModel(
         title: 'IP & Others',
         description: 'Trademarks, patents, ISO certification & compliance',
-        icon: FontAwesomeIcons.userShield,
+        iconAsset: 'assets/icons/user-shield.svg',
       ),
     ];
   }

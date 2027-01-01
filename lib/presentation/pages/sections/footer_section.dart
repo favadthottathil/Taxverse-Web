@@ -1,8 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:responsive_builder/responsive_builder.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/constants.dart';
 import '../../../core/motion.dart';
@@ -57,13 +56,13 @@ class _FooterSectionState extends State<FooterSection> {
                               Expanded(
                                 child: _buildQuickLinks(
                                   context,
-                                ).riseFade(isVisible: isVisible, delay: 100.ms),
+                                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                               ),
                               const SizedBox(width: 48),
                               Expanded(
                                 child: _buildContactInfo(
                                   context,
-                                ).riseFade(isVisible: isVisible, delay: 200.ms),
+                                ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
                               ),
                             ],
                           );
@@ -82,14 +81,14 @@ class _FooterSectionState extends State<FooterSection> {
                                   Expanded(
                                     child: _buildQuickLinks(context).riseFade(
                                       isVisible: isVisible,
-                                      delay: 100.ms,
+                                      delay: AppMotion.stagger(1),
                                     ),
                                   ),
                                   const SizedBox(width: 48),
                                   Expanded(
                                     child: _buildContactInfo(context).riseFade(
                                       isVisible: isVisible,
-                                      delay: 200.ms,
+                                      delay: AppMotion.stagger(2),
                                     ),
                                   ),
                                 ],
@@ -106,11 +105,11 @@ class _FooterSectionState extends State<FooterSection> {
                             const SizedBox(height: 48),
                             _buildQuickLinks(
                               context,
-                            ).riseFade(isVisible: isVisible, delay: 100.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(1)),
                             const SizedBox(height: 48),
                             _buildContactInfo(
                               context,
-                            ).riseFade(isVisible: isVisible, delay: 200.ms),
+                            ).riseFade(isVisible: isVisible, delay: AppMotion.stagger(2)),
                           ],
                         );
                       },
@@ -198,17 +197,17 @@ class _FooterSectionState extends State<FooterSection> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _buildSocialIcon(
-              FontAwesomeIcons.instagram,
+              'assets/icons/instagram.svg',
               'Taxverse on Instagram',
               AppConstants.instagramUrl,
             ),
             _buildSocialIcon(
-              FontAwesomeIcons.facebookF,
+              'assets/icons/facebook-f.svg',
               'Taxverse on Facebook',
               AppConstants.facebookUrl,
             ),
             _buildSocialIcon(
-              FontAwesomeIcons.linkedinIn,
+              'assets/icons/linkedin-in.svg',
               'Taxverse on LinkedIn',
               AppConstants.linkedinUrl,
             ),
@@ -218,13 +217,22 @@ class _FooterSectionState extends State<FooterSection> {
     );
   }
 
-  Widget _buildSocialIcon(FaIconData icon, String label, String url) {
+  Widget _buildSocialIcon(String iconAsset, String label, String url) {
     return Padding(
       padding: const EdgeInsets.only(right: 12),
       child: IconButton(
         onPressed: () => _launchUrl(url, newTab: true),
         tooltip: label,
-        icon: FaIcon(icon, size: 18),
+        icon: SvgPicture.asset(
+          iconAsset,
+          width: 18,
+          height: 18,
+          excludeFromSemantics: true,
+          colorFilter: const ColorFilter.mode(
+            AppTheme.highlightColor,
+            BlendMode.srcIn,
+          ),
+        ),
         color: AppTheme.highlightColor,
         style: IconButton.styleFrom(
           side: const BorderSide(color: Colors.white24),
