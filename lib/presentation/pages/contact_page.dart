@@ -89,9 +89,13 @@ class _ContactPageState extends State<ContactPage> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  const _ContactHeroBanner(),
-                  _buildContactContent(),
-                  FooterSection(onNavigate: _handleNavigate),
+                  // Separate layers, so scrolling doesn't repaint every section.
+                  for (final section in [
+                    const _ContactHeroBanner(),
+                    _buildContactContent(),
+                    FooterSection(onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),

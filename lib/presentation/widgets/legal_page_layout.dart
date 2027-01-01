@@ -68,12 +68,16 @@ class _LegalPageLayoutState extends State<LegalPageLayout> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  _LegalHeroBanner(
-                    title: widget.title,
-                    lastUpdated: widget.lastUpdated,
-                  ),
-                  _LegalBody(children: widget.children),
-                  FooterSection(onNavigate: _handleNavigate),
+                  // Separate layers, so scrolling doesn't repaint every section.
+                  for (final section in [
+                    _LegalHeroBanner(
+                      title: widget.title,
+                      lastUpdated: widget.lastUpdated,
+                    ),
+                    _LegalBody(children: widget.children),
+                    FooterSection(onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),

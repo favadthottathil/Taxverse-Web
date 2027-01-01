@@ -56,7 +56,7 @@ This is a responsive **web** site (browser viewport widths), not a mobile app â€
 
 - Each `web/**/index.html` has an `#app-splash` preview of that page's first screen (styles in `web/splash.css`, handover in `web/splash.js`). Keep it in sync when a page hero or the header changes.
 - `vercel.json` caches `assets/` images and fonts for a day, and the engine permanently under a URL containing its revision (set in `web/flutter_bootstrap.js`). When replacing an image, give it a new file name so returning visitors see it immediately.
-- Avoid `BackdropFilter` over scrolling content, and keep the per-section `RepaintBoundary`s in `home_page.dart`.
+- Avoid `BackdropFilter` over scrolling content, and keep the per-section `RepaintBoundary`s in the scrolling pages.
 
 ### Animations
 

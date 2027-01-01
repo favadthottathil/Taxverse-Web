@@ -60,10 +60,14 @@ class _AboutUsPageState extends State<AboutUsPage> {
               controller: _scrollController,
               child: Column(
                 children: [
-                  const _AboutHeroBanner(),
-                  const _BuildingTrustSection(),
-                  const _CoreValuesSection(),
-                  FooterSection(onNavigate: _handleNavigate),
+                  // Separate layers, so scrolling doesn't repaint every section.
+                  for (final section in [
+                    const _AboutHeroBanner(),
+                    const _BuildingTrustSection(),
+                    const _CoreValuesSection(),
+                    FooterSection(onNavigate: _handleNavigate),
+                  ])
+                    RepaintBoundary(child: section),
                 ],
               ),
             ),
